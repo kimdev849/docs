@@ -1,0 +1,8 @@
+{
+  "files.exclude": {
+    "golivra/golivra": true
+  },
+  "search.exclude": {
+    "golivra/golivra": true
+  }
+}

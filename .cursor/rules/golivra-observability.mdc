@@ -1,0 +1,40 @@
+---
+description: Observabilité Golivra — requestId, logs incidents, page admin
+alwaysApply: true
+---
+
+# Observabilité full-stack GoLivra
+
+## Règle : si ce n'est pas loggé, ça n'existe pas
+
+Toute erreur ou action critique doit produire un **incident** (`app_incidents`) ou un log JSON avec **requestId**.
+
+## requestId (obligatoire)
+
+- Mobile / admin : header `X-Request-Id` sur chaque appel API (`lib/api.ts`)
+- Backend : middleware `request-context.middleware.js` — lit ou génère, renvoie dans `X-Request-Id` et `response.requestId`
+- Ne jamais déboguer sans requestId — filtrer admin **Observabilité** ou logs Render
+
+## Remonter une erreur
+
+| Couche | Comment |
+|--------|---------|
+| Mobile | `reportAppIncident()` via `lib/error-reporting.ts` (auto dans `apiFetch` + crash global) |
+| Admin web | `reportAdminIncident()` via `lib/error-reporting.ts` |
+| Backend | auto dans error handler Express + `recordIncidentAsync()` |
+
+Endpoint : `POST /api/observability/report`
+
+## Admin
+
+- Liste : `/admin/observabilite`
+- Détail : cause probable, stack, endpoint, requestId, incidents liés
+- Dashboard : alerte si `incidents_ouverts > 0`
+
+## Migration SQL requise
+
+Appliquer `golivra-backendcd/sql/amendments-observability.sql` sur Supabase avant prod.
+
+## Actions critiques à logger explicitement (futur)
+
+Paiement, escrow, modération commerce, suspension livreur — appeler `recordIncidentAsync` ou event métier dédié avec `category` explicite.

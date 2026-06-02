@@ -1,0 +1,63 @@
+---
+description: Stabilité Expo/RN — dépendances sûres et upgrades contrôlés (golivra/)
+alwaysApply: true
+---
+
+# Golivra mobile — stack stable Expo
+
+## Stack figée (ne pas upgrader sans branche dédiée)
+
+- **Expo SDK 54** (`expo ~54.0.34`) — migration volontaire uniquement
+- **React Native 0.81.5** + **React 19.1.0** — versions imposées par Expo
+- **Node 20.19.4** (`.nvmrc`) — pas Node 22/24 en dev local
+- **npm** uniquement (pas yarn/pnpm mix)
+- **Workflow** : Expo managed + EAS Build (pas React Native CLI)
+
+Avant tout upgrade SDK : branche `upgrade/expo-XX`, `npx expo-doctor`, build EAS preview.
+
+## Règle d’or : préférer l’écosystème Expo/RN officiel
+
+| Besoin | Utiliser | Éviter |
+|--------|----------|--------|
+| Icônes | `@expo/vector-icons` (MaterialIcons, Ionicons…) | Nouvelle lib d’icônes |
+| Images | `expo-image` | react-native-fast-image |
+| Navigation | `expo-router` | react-navigation standalone sans expo |
+| Stockage sensible | `expo-secure-store` | AsyncStorage pour tokens |
+| Stockage simple | `@react-native-async-storage/async-storage` | mmkv sauf besoin perf prouvé |
+| Auth biométrie | `expo-local-authentication` | libs tierces |
+| Caméra / photos | `expo-image-picker` | react-native-image-picker |
+| Push | `expo-notifications` + **dev build** (pas Expo Go Android SDK 53+) | OneSignal, FCM direct |
+| Listes longues | `FlatList` natif ou `@shopify/flash-list` (1 seul endroit) | Nouvelles libs liste |
+| State global | `zustand` ou `@tanstack/react-query` | Redux sauf besoin complexe |
+| Validation | `zod` | Yup, joi |
+| Animations | `react-native-reanimated` (via Expo) | Moti, Lottie sauf besoin UI |
+
+## Ajouter une dépendance — checklist obligatoire
+
+1. Existe-t-elle dans [Expo SDK reference](https://docs.expo.dev/versions/latest/) ou `npx expo install` ?
+2. Si oui → **`npx expo install <pkg>`** (aligne la version automatiquement)
+3. Est-ce indispensable ? Sinon → ne pas ajouter
+4. Version **exacte** dans `package.json` (pas de `^` sur packages natifs)
+5. Pas de logique métier dans les écrans — `lib/` (services) + `hooks/`
+
+## Dépendances tierces actuelles — politique
+
+**OK à garder** : `@tanstack/react-query`, `zod`, `zustand`, `@sentry/react-native`, `@shopify/flash-list` (marketplace).
+
+**À ne pas étendre** :
+- `lucide-react-native` — déjà très utilisé ; pour les **nouveaux** écrans préférer `@expo/vector-icons`
+- `react-native-reanimated-carousel` — 1 usage (hero) ; ne pas réutiliser ailleurs
+- `@supabase/supabase-js` — realtime vendeur uniquement ; pas de nouvelles features Supabase côté app
+
+## Imports natifs sensibles
+
+- `expo-notifications` → toujours via `@/lib/expo-notifications-module` (skip Expo Go Android)
+- Pas d’import direct de modules natifs dans les écrans `app/`
+
+## Scripts utiles
+
+```bash
+nvm use          # lit .nvmrc
+npm run doctor   # expo-doctor
+npm run build:android:preview  # test EAS avant prod
+```

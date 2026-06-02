@@ -1,0 +1,19 @@
+# Monorepo Go Livra
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/.DS_Store
+**/*.log
+**/.expo/
+**/dist/
+**/web-build/
+**/.metro-health-check*
+**/npm-debug.*
+**/yarn-debug.*
+**/yarn-error.*
+*.pem
+.kotlin/
+**/*.tsbuildinfo
+**/ios/
+**/android/

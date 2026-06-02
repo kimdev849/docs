@@ -1,0 +1,48 @@
+---
+description: Pousser les changements sur GitHub après chaque modification de code
+alwaysApply: true
+---
+
+# Synchronisation GitHub après modifications
+
+Dès que tu modifies du code dans ce workspace (surtout `golivra-backendcd/` ou `golivra/`) :
+
+1. Vérifie `git status` dans le dossier du dépôt concerné.
+2. **Commit** avec un message clair en français (ou anglais cohérent avec l’historique du dépôt).
+3. **`git push`** vers `origin` sur la branche de travail (`main`).
+
+Ne laisse pas de modifications pertinentes non poussées à la fin d’une tâche, sauf si l’utilisateur demande explicitement de ne pas pousser ou s’il n’y a pas de remote / pas d’accès réseau.
+
+## Identité Git (automatique)
+
+Chaque dépôt contient `git.config.user` (KimJaver / **kimjaver7@gmail.com**), inclus via `.git/config` → `[include]`.
+
+- **Backend** `golivra-backendcd/` → remote **https://github.com/KimJaver/GolivraBack** (branche `main`)
+- **App mobile** `golivra/` → remote **https://github.com/KimJaver/golivra** (branche `main`)
+
+Ne jamais modifier `git config --global`. Pour un commit ponctuel si l’include manque :
+
+`git -c user.name=KimJaver -c user.email=kimjaver7@gmail.com commit ...`
+
+Ne jamais effectuer de `git push` si le code ne compile pas ou si des erreurs critiques existent (build, API crash, migration cassée).
+Si un problème est détecté, corriger avant de pousser.
+
+Ne jamais commit :
+- node_modules/
+- .env
+- fichiers de build
+- fichiers temporaires ou cache
+
+Ne jamais exposer :
+- clés API
+- tokens
+- identifiants base de données
+- configurations sensibles
+
+Utiliser uniquement des variables d’environnement (.env)
+
+Ne pas créer de logique métier directement dans les routes.
+Toujours utiliser :
+- controllers
+- services
+- repositories (si applicable)

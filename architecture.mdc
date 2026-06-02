@@ -1,0 +1,23 @@
+---
+alwaysApply: true
+
+# Architecture GoLivra
+
+- Backend: Node.js + Express
+- Database: PostgreSQL Supabase
+- Mobile: Expo React Native
+- Web Admin: React + TanStack Start
+- API REST centralisée
+
+Règles :
+- Toute logique métier passe par le backend
+- Jamais de logique sensible côté mobile
+- Respecter la séparation :
+  - controllers/
+  - services/
+  - routes/
+  - middlewares/
+- Toujours typer les réponses API
+- Toujours gérer les erreurs proprement
+- Toujours vérifier les rôles utilisateurs
+---
