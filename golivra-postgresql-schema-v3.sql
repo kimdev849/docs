@@ -512,6 +512,8 @@ CREATE TABLE IF NOT EXISTS plats (
   promo_fin_at    TIMESTAMPTZ,
   image           BYTEA,
   image_mime      VARCHAR(50),
+  image_url       TEXT,
+  images_urls     TEXT[],       -- Galerie photos (max 8 URLs)
   est_disponible  BOOLEAN       NOT NULL DEFAULT TRUE,
   est_en_vedette  BOOLEAN       NOT NULL DEFAULT FALSE,
   stock           INTEGER,      -- NULL = pas de suivi (défaut restaurant)
@@ -522,6 +524,8 @@ CREATE TABLE IF NOT EXISTS plats (
   note_moyenne    DECIMAL(3,2)  NOT NULL DEFAULT 0.00,
   nb_avis         INTEGER       NOT NULL DEFAULT 0,
   nb_ventes       INTEGER       NOT NULL DEFAULT 0,
+  nb_vues         INTEGER       NOT NULL DEFAULT 0,
+  nb_clics        INTEGER       NOT NULL DEFAULT 0,
   created_at      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   updated_at      TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
@@ -547,18 +551,28 @@ CREATE TABLE IF NOT EXISTS articles (
   promo_fin_at    TIMESTAMPTZ,
   image           BYTEA,
   image_mime      VARCHAR(50),
-  images          BYTEA[],      -- galerie (images supplémentaires)
+  image_url       TEXT,
+  images          BYTEA[],      -- galerie (images binaires)
+  images_urls     TEXT[],       -- galerie (images URLs)
   est_disponible  BOOLEAN       NOT NULL DEFAULT TRUE,
   est_en_vedette  BOOLEAN       NOT NULL DEFAULT FALSE,
   stock           INTEGER,      -- NULL = illimité
   reference       VARCHAR(100), -- code article interne boutique
   unite           VARCHAR(50),  -- 'pièce', 'kg', 'lot'…
   tags            TEXT[],
+  -- Champs catalogue étendus
+  type_produit    VARCHAR(50),
+  etat_produit    VARCHAR(50),
+  marque          VARCHAR(100),
+  poids_kg        DECIMAL(10,2),
+  dimensions      JSONB,        -- {l, w, h}
   -- Variantes (ex: couleur, taille)
   options         JSONB,        -- [{"nom":"Couleur","requis":true,"choix":[{"label":"Rouge","prix_sup":0}]}]
   note_moyenne    DECIMAL(3,2)  NOT NULL DEFAULT 0.00,
   nb_avis         INTEGER       NOT NULL DEFAULT 0,
   nb_ventes       INTEGER       NOT NULL DEFAULT 0,
+  nb_vues         INTEGER       NOT NULL DEFAULT 0,
+  nb_clics        INTEGER       NOT NULL DEFAULT 0,
   created_at      TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
   updated_at      TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
