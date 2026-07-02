@@ -14,7 +14,7 @@ Ce document décrit les environnements de déploiement de GoLivra et comment cha
 ```mermaid
 flowchart LR
     subgraph Prod["🚀 Production"]
-        API["API: golivraback.onrender.com"]
+        API["API: golivra-api.onrender.com"]
         ADM["Admin: golivra-admin.onrender.com"]
         VIT["Vitrine: golivra.onrender.com"]
         APP["App: stores"]

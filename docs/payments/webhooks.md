@@ -95,9 +95,9 @@ Les doublons (même `pawapay_id`) sont ignorés silencieusement.
 
 En production (Render) :
 ```
-https://golivraback.onrender.com/webhooks/pawapay/deposits
-https://golivraback.onrender.com/webhooks/pawapay/payouts
-https://golivraback.onrender.com/webhooks/pawapay/refunds
+https://golivra-api.onrender.com/webhooks/pawapay/deposits
+https://golivra-api.onrender.com/webhooks/pawapay/payouts
+https://golivra-api.onrender.com/webhooks/pawapay/refunds
 ```
 
 En développement (via ngrok ou tunnel) : URL locale équivalente.

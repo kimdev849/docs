@@ -22,7 +22,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_PUBLIC_API_BASE_URL
-        value: https://golivraback.onrender.com
+        value: https://golivra-api.onrender.com
 ```
 
 ### Via Dashboard

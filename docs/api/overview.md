@@ -6,7 +6,7 @@ Ce document décrit les conventions générales de l'API GoLivra. Tous les endpo
 
 | Environnement | URL |
 |--------------|-----|
-| **Production** | `https://golivraback.onrender.com` |
+| **Production** | `https://golivra-api.onrender.com` |
 | **Dev local** | `http://localhost:3000` |
 | **Émulateur Android** | `http://10.0.2.2:3000` |
 

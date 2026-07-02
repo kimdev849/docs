@@ -144,7 +144,7 @@ Même mécanisme de session opaque des deux côtés (voir [backend/authenticatio
 ### Configuration de l'URL API
 - Mobile : `EXPO_PUBLIC_API_BASE_URL` (build-time).
 - Admin : `VITE_PUBLIC_API_BASE_URL` (build-time).
-- Production : `https://golivraback.onrender.com`.
+- Production : `https://golivra-api.onrender.com`.
 
 ### Ce que la vitrine ne fait pas
 La vitrine ne consomme **jamais** l'API. Tout son contenu est codé en dur. Si vous voulez y afficher des données dynamiques (ex. nombre de restaurants), il faudra brancher un appel `fetch` — non implémenté aujourd'hui.

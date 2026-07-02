@@ -260,7 +260,7 @@ flowchart LR
     subgraph Prod["🚀 Production"]
         subgraph Backend
             Push1[git push GolivraBack] --> Render1[Render Web Service]
-            Render1 --> API[API golivraback.onrender.com]
+            Render1 --> API[API golivra-api.onrender.com]
         end
         subgraph AdminSite
             Push2[git push GolivraSiteAdmin] --> Render2[Render Static Site]
