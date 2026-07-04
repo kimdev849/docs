@@ -40,11 +40,9 @@ Ce dépôt (workspace) regroupe **trois applications** qui composent la platefor
 
 | Composant | Dépôt | Description |
 |-----------|-------|-------------|
-| **Backend API** | [KimJaver/GolivraBack](https://github.com/KimJaver/GolivraBack) | API Node.js / Express — logique métier, auth, OTP, commandes, livraisons |
-| **Site Admin** | [KimJaver/GolivraSiteAdmin](https://github.com/KimJaver/GolivraSiteAdmin) | Back-office web — TanStack Start, Vite, Tailwind, Radix |
-| **Site Vitrine** | [KimJaver/golivra](https://github.com/KimJaver/golivra) | Site statique / vitrine publique de GoLivra |
-
-> **Note :** L'application mobile Expo (`golivra/`) est incluse dans le workspace local mais n'a pas encore de dépôt GitHub dédié.
+| **App Mobile** | [kimdev849/golivra](https://github.com/kimdev849/golivra) | Application mobile Expo / React Native — clients, vendeurs, livreurs |
+| **Backend API** | [kimdev849/golivraback](https://github.com/kimdev849/golivraback) | API Node.js / Express — logique métier, auth, OTP, commandes, livraisons, paiements |
+| **Site Admin** | [kimdev849/siteadmingolivra](https://github.com/kimdev849/siteadmingolivra) | Back-office web — TanStack Start, Vite, Tailwind, Radix |
 
 ---
 
@@ -611,7 +609,7 @@ Build Vite / TanStack Start selon ta cible (**Cloudflare**, **Vercel**, etc.). A
 Tous les commits doivent utiliser l'identité suivante :
 
 ```bash
-git config user.email "kimjaver7@gmail.com"
+git config user.email "kimdev849@gmail.com"
 git config user.name "GoLivra Dev"
 ```
 
@@ -621,9 +619,9 @@ Chaque composant a **son propre dépôt Git**. Les modifications doivent être c
 
 | Dossier local | Dépôt GitHub | Remote |
 |---|---|---|
-| `golivra-backendcd/` | [KimJaver/GolivraBack](https://github.com/KimJaver/GolivraBack) | `origin → main` |
-| `golivra-admin/` | [KimJaver/GolivraSiteAdmin](https://github.com/KimJaver/GolivraSiteAdmin) | `origin → main` |
-| `golivra/` *(site vitrine)* | [KimJaver/golivra](https://github.com/KimJaver/golivra) | `origin → main` |
+| `golivra/` | [kimdev849/golivra](https://github.com/kimdev849/golivra) | `origin → mobile-premium-v2` |
+| `golivra-backendcd/` | [kimdev849/golivraback](https://github.com/kimdev849/golivraback) | `origin → main` |
+| `golivra-admin/` | [kimdev849/siteadmingolivra](https://github.com/kimdev849/siteadmingolivra) | `origin → main` |
 
 ### 13.3 Règle de commit automatique
 
